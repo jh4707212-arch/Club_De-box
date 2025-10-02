@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('add') }}" class="button is-primary">Agregar Boxeador</a>
+<table class="table is-fullwidth is-striped">
+  <thead>
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Edad</th><th>Categoría</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for b in boxeadores %}
+    <tr>
+      <td>{{ b.id }}</td>
+      <td>{{ b.nombre }}</td>
+      <td>{{ b.edad }}</td>
+      <td>{{ b.categoria }}</td>
+      <td>
+        <a href="{{ url_for('edit', id=b.id) }}" class="button is-small is-warning">Editar</a>
+        <a href="{{ url_for('delete', id=b.id) }}" class="button is-small is-danger">Eliminar</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
