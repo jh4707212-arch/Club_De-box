@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Club De Box - Listado de Púgiles</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background-color: #f4f4f4; }
+        h1 { color: #d62324; border-bottom: 2px solid #d62324; padding-bottom: 10px; } /* Rojo Boxeo */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: white; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #333; color: white; }
+        .btn { padding: 8px 15px; margin: 5px; text-decoration: none; border-radius: 5px; }
+        .btn-add { background-color: #4CAF50; color: white; } /* Verde para Añadir */
+        .btn-edit { background-color: #2196F3; color: white; } /* Azul para Editar */
+        .btn-delete { background-color: #f44336; color: white; } /* Rojo para Eliminar */
+    </style>
+</head>
+<body>
+    <h1>🥊 Boxeadores Registrados</h1>
+    
+    <p>
+        <a href="{{ url_for('create_boxeador') }}" class="btn btn-add">➕ Registrar Nuevo Púgil</a>
+    </p>
+
+    {% if boxeadores %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID Reg.</th>
+                <th>Nombre Completo</th>
+                <th>Peso (kg)</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {# Itera sobre la lista de boxeadores enviada desde app.py #}
+            {% for b in boxeadores %}
+            <tr>
+                <td>{{ b.registro_id }}</td>
+                <td>{{ b.nombre }} {{ b.ap_paterno }} {{ b.ap_materno }}</td>
+                <td>{{ b.peso_kg }}</td>
+                <td>{{ b.categoria }}</td>
+                <td>
+                    <a href="{{ url_for('update_boxeador', registro_id=b.registro_id) }}" class="btn btn-edit">Editar</a>
+                    <a href="{{ url_for('delete_boxeador', registro_id=b.registro_id) }}" 
+                       onclick="return confirm('¿Eliminar a {{ b.nombre }}?')" class="btn btn-delete">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Aún no hay boxeadores registrados en la base de datos.</p>
+    {% endif %}
+
+</body>
+</html>

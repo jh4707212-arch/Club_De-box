@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="subtitle">Listado de Boxeadores Registrados</h2>
+
+<div class="has-text-right mb-4">
+    <a href="{{ url_for('create_boxeador') }}" class="button is-primary">
+        <span class="icon is-small"><i class="fas fa-plus"></i></span>
+        <span>Nuevo Boxeador</span>
+    </a>
+</div>
+
+{% if boxeadores %}
+    <div class="table-container">
+        <table class="table is-fullwidth is-striped is-hoverable">
+            <thead>
+                <tr>
+                    <th>ID Registro</th>
+                    <th>Nombre Completo</th>
+                    <th>Peso (Kg)</th>
+                    <th>Categoría</th>
+                    <th class="has-text-centered">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for boxeador in boxeadores %}
+                <tr>
+                    <td>{{ boxeador.registro_id }}</td>
+                    <td>{{ boxeador.nombre }} {{ boxeador.ap_paterno }} {{ boxeador.ap_materno if boxeador.ap_materno else '' }}</td>
+                    <td><span class="tag is-info">{{ boxeador.peso_kg }}</span></td>
+                    <td>{{ boxeador.categoria }}</td>
+                    <td class="has-text-centered">
+                        <div class="buttons is-centered is-small">
+                            <a href="{{ url_for('update_boxeador', registro_id=boxeador.registro_id) }}" class="button is-link is-light">
+                                <span class="icon"><i class="fas fa-edit"></i></span>
+                            </a>
+                            
+                            <form action="{{ url_for('delete_boxeador', registro_id=boxeador.registro_id) }}" method="POST" style="display: inline;">
+                                <button type="submit" class="button is-danger is-light" 
+                                        onclick="return confirm('¿Confirmas la eliminación de {{ boxeador.nombre }}?')">
+                                    <span class="icon"><i class="fas fa-trash"></i></span>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="notification is-warning">
+        No hay boxeadores registrados aún. <a href="{{ url_for('create_boxeador') }}" class="has-text-link">Haz clic aquí</a> para empezar.
+    </div>
+{% endif %}
+
+<script defer src="https://use.fontawesome.com/releases/v6.5.1/js/all.js"></script>
+{% endblock %}
